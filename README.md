@@ -1,36 +1,63 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
 
-## Getting Started
+# Descripcion del Proyecto
 
-First, run the development server:
+## Correr en desarollo
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+1. Clonar el Repositorio
+2. opcional crear una copia del ```.envtemplate``` y renombralo a ```.env``` y cambiar las variables de entorno
+3. Instalar dependencias ```npm install```
+4. Levantar la base de datos ```docker compose up -d```
+5. Correr las migraciones de Prisma ```npx prisma migrate dev```
+6. Ejecutar seed ```npm run seed```
+7. Limpiar el localStorage del navegador. 
+8. Correr el Proyecto ```npm run dev```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
 
-## Learn More
 
-To learn more about Next.js, take a look at the following resources:
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
 
-## Deploy on Vercel
+## Correr en produccion
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## librerias para maquetacion
+1. npm install
+2. install react-icons --save
+3. npm install zustand
+4. npm i clsx
+5. npm install swiper
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+
+
+## libreria para base dato para desarrollo
+1. docker compose up -d 
+2. npm install prisma --save-dev
+3. npx prisma init --datasource-provider PostgreSQL
+4. npx prisma migrate dev --name ProductCategory
+5. npx prisma migrate dev --name ProductImage
+6. npx prisma generate
+
+
+## Desarrollo de App
+
+1. Maquetacion para ver ui 
+2. creacion de docker-compose en src
+3. corrermos docker compose crea carpeta postgre
+4. creacion .env en src
+5. enviar a .env y carpeta postgre a git ignore
+6. trabajar con prisma
+7. dejar sedd lista para pruebas 
+8. generar cliente de prisma 
+9. migraciones
+10. paginacion del lado del servidor
+
+
+## mostrar la base dato en consola con nuestra semilla seed db para llenar base dato real a modo desarrollo
+1. en la carpeta sedd crear un archivo seed-database.ts e importar los el initial data de seed
+2. instalar dependencia npm i -D ts-node este permite ejecutar codigo typescrip en node
+3. agregar un script em package.json // "seed": "ts-node src/seed/seed-database.ts"
+4. cramos un tscongg.json dentro de la carpeta sedd
+## nos dirijimos a la direcion carpeta//  cd src/sedd
+## crea el archivo tsconfg.json y remplazamos por la version del profe // npx tsc --init
+5. muestra productos en consola // npm run seed
